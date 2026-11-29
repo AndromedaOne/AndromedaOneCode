@@ -8,34 +8,15 @@
 package frc.robot.subsystems;
 
 import frc.robot.Config4905;
-import frc.robot.commands.FuelRaiderCommands.AHIDefaultCommand;
-import frc.robot.commands.FuelRaiderCommands.BottomShooterDefaultCommand;
 import frc.robot.commands.driveTrainCommands.TeleOpCommand;
-import frc.robot.commands.ejectBeltCommands.DefaultEjectBeltCommand;
-import frc.robot.commands.intakeCommands.DefaultIntakeRollerCommand;
-import frc.robot.subsystems.armhopperintake.AHIBase;
-import frc.robot.subsystems.armhopperintake.MockAHI;
-import frc.robot.subsystems.armhopperintake.RealAHI;
 import frc.robot.subsystems.compressor.CompressorBase;
 import frc.robot.subsystems.compressor.MockCompressor;
 import frc.robot.subsystems.compressor.RealCompressor;
 import frc.robot.subsystems.drivetrain.DriveTrainBase;
 import frc.robot.subsystems.drivetrain.swerveDriveTrain.MockSwerveDriveTrain;
 import frc.robot.subsystems.drivetrain.swerveDriveTrain.SwerveDriveTrain;
-import frc.robot.subsystems.ejectbelt.EjectBeltBase;
-import frc.robot.subsystems.ejectbelt.MockEjectBelt;
-import frc.robot.subsystems.ejectbelt.RealEjectBelt;
-import frc.robot.subsystems.hopperbelts.HopperBeltsBase;
-import frc.robot.subsystems.hopperbelts.MockHopperBelts;
-import frc.robot.subsystems.hopperbelts.RealHopperBelts;
-import frc.robot.subsystems.intakerollers.IntakeRollersBase;
-import frc.robot.subsystems.intakerollers.MockIntakeRollers;
-import frc.robot.subsystems.intakerollers.RealIntakeRollers;
 import frc.robot.subsystems.ledlights.LEDs;
 import frc.robot.subsystems.ledlights.WS2812LEDs;
-import frc.robot.subsystems.shooter.MockBottomShooter;
-import frc.robot.subsystems.shooter.RealBottomShooter;
-import frc.robot.subsystems.shooter.ShooterBase;
 import frc.robot.telemetries.Trace;
 
 public class SubsystemsContainer {
@@ -47,11 +28,6 @@ public class SubsystemsContainer {
   LEDs m_rightLeds;
   LEDs m_ws2812LEDs;
   CompressorBase m_compressor;
-  EjectBeltBase m_ejectBelt;
-  HopperBeltsBase m_hopperBelts;
-  AHIBase m_AHI;
-  IntakeRollersBase m_intakeRollers;
-  ShooterBase m_bottomShooter;
 
   /**
    * The container responsible for setting all the subsystems to real or mock.
@@ -88,42 +64,6 @@ public class SubsystemsContainer {
       Trace.getInstance().logInfo("Using mock Compressor");
       m_compressor = new MockCompressor();
     }
-    if (Config4905.getConfig4905().doesEjectBeltExist()) {
-      Trace.getInstance().logInfo("using real eject belt.");
-      m_ejectBelt = new RealEjectBelt();
-    } else {
-      Trace.getInstance().logInfo("Using mock eject belt");
-      m_ejectBelt = new MockEjectBelt();
-    }
-    if (Config4905.getConfig4905().doesHopperBeltsExist()) {
-      Trace.getInstance().logInfo("using real hopper belts.");
-      m_hopperBelts = new RealHopperBelts();
-    } else {
-      Trace.getInstance().logInfo("Using mock hopper belts");
-      m_hopperBelts = new MockHopperBelts();
-    }
-    if (Config4905.getConfig4905().doesIntakeRollersExist()) {
-      Trace.getInstance().logInfo("using real intake rollers.");
-      m_intakeRollers = new RealIntakeRollers();
-    } else {
-      Trace.getInstance().logInfo("Using mock intake rollers");
-      m_intakeRollers = new MockIntakeRollers();
-    }
-    if (Config4905.getConfig4905().doesAHIExist()) {
-      Trace.getInstance().logInfo("using real AHI.");
-      m_AHI = new RealAHI();
-    } else {
-      Trace.getInstance().logInfo("Using mock AHI");
-      m_AHI = new MockAHI();
-    }
-    if (Config4905.getConfig4905().doesShooterExist()) {
-      Trace.getInstance().logInfo("using real shooter");
-      m_bottomShooter = new RealBottomShooter();
-    } else {
-      Trace.getInstance().logInfo("using mock shooter");
-      m_bottomShooter = new MockBottomShooter();
-    }
-
   }
 
   public DriveTrainBase getDriveTrain() {
@@ -134,45 +74,13 @@ public class SubsystemsContainer {
     return m_compressor;
   }
 
-  public HopperBeltsBase getHopperBelts() {
-    return m_hopperBelts;
-  }
-
   public LEDs getWs2812LEDs() {
     return m_ws2812LEDs;
-  }
-
-  public EjectBeltBase getEjectBelt() {
-    return m_ejectBelt;
-  }
-
-  public AHIBase getAHI() {
-    return m_AHI;
-  }
-
-  public IntakeRollersBase getIntakeRollers() {
-    return m_intakeRollers;
-  }
-
-  public ShooterBase getBottomShooter() {
-    return m_bottomShooter;
   }
 
   public void setDefaultCommands() {
     if (Config4905.getConfig4905().doesSwerveDrivetrainExist()) {
       m_driveTrain.setDefaultCommand(new TeleOpCommand(() -> false));
-    }
-    if (Config4905.getConfig4905().doesAHIExist()) {
-      m_AHI.setDefaultCommand(new AHIDefaultCommand());
-    }
-    if (Config4905.getConfig4905().doesIntakeRollersExist()) {
-      m_intakeRollers.setDefaultCommand(new DefaultIntakeRollerCommand());
-    }
-    if (Config4905.getConfig4905().doesEjectBeltExist()) {
-      m_ejectBelt.setDefaultCommand(new DefaultEjectBeltCommand());
-    }
-    if (Config4905.getConfig4905().doesShooterExist()) {
-      m_bottomShooter.setDefaultCommand(new BottomShooterDefaultCommand());
     }
   }
 }
