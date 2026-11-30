@@ -24,6 +24,7 @@ import frc.robot.commands.driveTrainCommands.MoveUsingEncoderTester;
 import frc.robot.commands.driveTrainCommands.SetMidSpeed;
 import frc.robot.commands.driveTrainCommands.SwerveDriveSetWheelsToAngle;
 import frc.robot.commands.driveTrainCommands.ToggleBrakes;
+import frc.robot.commands.driveTrainCommands.TurnDeltaAngle;
 import frc.robot.commands.driveTrainCommands.TurnToCompassHeading;
 import frc.robot.commands.examplePathCommands.SwervePathPlanningPath;
 import frc.robot.commands.examplePathCommands.SwervePathPlanningPathReturn;
@@ -82,6 +83,9 @@ public class SmartDashboard4905 {
       SmartDashboard.putNumber("TurnToCompassHeading angle", 0);
       SmartDashboard.putData("TurnToCompassHeading", new TurnToCompassHeading(
           () -> SmartDashboard.getNumber("TurnToCompassHeading angle", 0)));
+      SmartDashboard.putData("TurnDeltaAngle",
+          new TurnDeltaAngle(() -> SmartDashboard.getNumber("TurnDeltaAngleValue", 0),
+              subsystemsContainer.getDriveTrain()));
     }
 
     if (Config4905.getConfig4905().isSwerveBot()) {

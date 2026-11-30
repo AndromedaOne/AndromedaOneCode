@@ -8,10 +8,12 @@
 package frc.robot.oi;
 
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Config4905;
 import frc.robot.commands.CalibrateGyro;
 import frc.robot.commands.driveTrainCommands.PauseRobot;
 import frc.robot.commands.driveTrainCommands.ToggleBrakes;
+import frc.robot.commands.driveTrainCommands.TurnDeltaAngle;
 import frc.robot.sensors.SensorsContainer;
 import frc.robot.subsystems.SubsystemsContainer;
 
@@ -42,6 +44,9 @@ public class DriveController extends ControllerBase {
     if (Config4905.getConfig4905().isFuelRaider()) {
       // setUpFRButtons();
     }
+    getYbutton()
+        .onTrue(new TurnDeltaAngle(() -> SmartDashboard.getNumber("TurnDeltaAngleYbuttonValue", 0),
+            m_subsystemsContainer.getDriveTrain()));
   }
 
   public boolean getAButtonPressed() {
@@ -55,6 +60,10 @@ public class DriveController extends ControllerBase {
 
   public boolean getXButtonPressed() {
     return getXbutton().getAsBoolean();
+  }
+
+  public boolean getYButtonPressed() {
+    return getYbutton().getAsBoolean();
   }
 
   public boolean getUpArrowPressed() {
