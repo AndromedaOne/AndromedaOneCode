@@ -8,6 +8,7 @@
 package frc.robot.oi;
 
 import java.io.IOException;
+import java.util.function.DoubleSupplier;
 
 import org.json.simple.parser.ParseException;
 
@@ -95,6 +96,18 @@ public class SmartDashboard4905 {
 
   public Command getSelectedAutoChooserCommand() {
     return m_autoChooser.getSelected();
+  }
+
+  private class SmartDashboardTurnDeltaAngleDS implements DoubleSupplier {
+
+    @Override
+    public double getAsDouble() {
+      return SmartDashboard.getNumber("TurnDeltaAngle/TurnDeltaAngleYbuttonValue", 0);
+    }
+  }
+
+  public DoubleSupplier getSmartDashboardTurnDeltaAngleDS() {
+    return new SmartDashboardTurnDeltaAngleDS();
   }
 
 }
