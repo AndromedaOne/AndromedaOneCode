@@ -44,6 +44,7 @@ import frc.robot.commands.driveTrainCommands.MoveUsingEncoderTester;
 import frc.robot.commands.driveTrainCommands.SetMidSpeed;
 import frc.robot.commands.driveTrainCommands.SwerveDriveSetWheelsToAngle;
 import frc.robot.commands.driveTrainCommands.ToggleBrakes;
+import frc.robot.commands.driveTrainCommands.TurnDeltaAngle;
 import frc.robot.commands.driveTrainCommands.TurnToCompassHeading;
 import frc.robot.commands.driveTrainCommands.TurnToFieldElement;
 import frc.robot.commands.ejectBeltCommands.EjectBeltRight;
@@ -112,6 +113,9 @@ public class SmartDashboard4905 {
       SmartDashboard.putNumber("TurnToCompassHeading angle", 0);
       SmartDashboard.putData("TurnToCompassHeading", new TurnToCompassHeading(
           () -> SmartDashboard.getNumber("TurnToCompassHeading angle", 0)));
+      SmartDashboard.putData("TurnToDeltaAngle",
+          new TurnDeltaAngle(() -> SmartDashboard.getNumber("TurnToDeltaValue", 15),
+              Robot.getInstance().getSubsystemsContainer().getDriveTrain()));
     }
     if (Config4905.getConfig4905().doesEjectBeltExist()) {
       SmartDashboard.putData("Run eject belt left", new EjectBeltShoot());
