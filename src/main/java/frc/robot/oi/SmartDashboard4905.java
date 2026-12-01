@@ -113,6 +113,7 @@ public class SmartDashboard4905 {
       SmartDashboard.putNumber("TurnToCompassHeading angle", 0);
       SmartDashboard.putData("TurnToCompassHeading", new TurnToCompassHeading(
           () -> SmartDashboard.getNumber("TurnToCompassHeading angle", 0)));
+      SmartDashboard.putNumber("TurnToDeltaValue", 15);
       SmartDashboard.putData("TurnToDeltaAngle",
           new TurnDeltaAngle(() -> SmartDashboard.getNumber("TurnToDeltaValue", 15),
               Robot.getInstance().getSubsystemsContainer().getDriveTrain()));
