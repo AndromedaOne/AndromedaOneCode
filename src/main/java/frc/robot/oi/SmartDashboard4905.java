@@ -8,6 +8,7 @@
 package frc.robot.oi;
 
 import java.io.IOException;
+import java.util.function.DoubleSupplier;
 
 import org.json.simple.parser.ParseException;
 
@@ -114,9 +115,9 @@ public class SmartDashboard4905 {
       SmartDashboard.putData("TurnToCompassHeading", new TurnToCompassHeading(
           () -> SmartDashboard.getNumber("TurnToCompassHeading angle", 0)));
       SmartDashboard.putNumber("TurnToDeltaValue", 15);
-      SmartDashboard.putData("TurnToDeltaAngle",
-          new TurnDeltaAngle(() -> SmartDashboard.getNumber("TurnToDeltaValue", 15),
-              Robot.getInstance().getSubsystemsContainer().getDriveTrain()));
+      double turnAngle = SmartDashboard.getNumber("TurnToDeltaValue", 15);
+      SmartDashboard.putData("TurnToDeltaAngle", new TurnDeltaAngle(getTurnAngleDS(),
+          Robot.getInstance().getSubsystemsContainer().getDriveTrain()));
     }
     if (Config4905.getConfig4905().doesEjectBeltExist()) {
       SmartDashboard.putData("Run eject belt left", new EjectBeltShoot());
@@ -176,4 +177,16 @@ public class SmartDashboard4905 {
     return m_autoChooser.getSelected();
   }
 
+  private class TurnAngleDS implements DoubleSupplier{
+
+    @Override
+    public double getAsDouble() {
+      return (SmartDashboard.getNumber("TurnToDeltaValue", 15));
+    }
+    
+  }
+
+  public DoubleSupplier getTurnAngleDS(){
+    return new TurnAngleDS();
+  }
 }
