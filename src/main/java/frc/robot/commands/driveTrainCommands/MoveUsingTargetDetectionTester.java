@@ -32,6 +32,7 @@ public class MoveUsingTargetDetectionTester extends Command {
   @Override
   public void initialize() {
     m_yaw = SmartDashboard.getNumber("TargetDetectionTester/TargetYaw", 0);
+    m_maxOutput = SmartDashboard.getNumber("TargetDetectionTester/MaxOutput", 0.5);
     CommandScheduler.getInstance().schedule(new SequentialCommandGroup(
         new MoveUsingTargetDetection(m_driveTrain, m_yaw, m_maxOutput, m_targetDetection)
 

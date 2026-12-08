@@ -47,6 +47,7 @@ import frc.robot.commands.driveTrainCommands.SwerveDriveSetWheelsToAngle;
 import frc.robot.commands.driveTrainCommands.ToggleBrakes;
 import frc.robot.commands.driveTrainCommands.TurnToCompassHeading;
 import frc.robot.commands.driveTrainCommands.TurnToFieldElement;
+import frc.robot.commands.driveTrainCommands.TurnToObject;
 import frc.robot.commands.ejectBeltCommands.EjectBeltRight;
 import frc.robot.commands.ejectBeltCommands.EjectBeltShoot;
 import frc.robot.commands.examplePathCommands.Spinner;
@@ -166,6 +167,8 @@ public class SmartDashboard4905 {
           Robot.getInstance().getSubsystemsContainer().getBottomShooter(), "bottomShooter"));
     }
     if (sensorsContainer.hasTargetDetection()) {
+      SmartDashboard.putData(new TurnToObject(subsystemsContainer.getDriveTrain(),
+          sensorsContainer.getTargetDetectionList().get(0)));
       SmartDashboard.putData(new MoveUsingTargetDetectionTester(subsystemsContainer.getDriveTrain(),
           sensorsContainer.getTargetDetectionList().get(0)));
     }
